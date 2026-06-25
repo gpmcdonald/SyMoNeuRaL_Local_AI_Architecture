@@ -20,3 +20,4 @@ local_memory_db/
 # Logs and temporary files
 *.log
 tmp/
+models/
