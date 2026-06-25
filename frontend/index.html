@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SyMoNeuRaL Local Deployment Dashboard</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <style>
+        body, html { margin:0; padding:0; width:100vw; height:100vh; overflow:hidden; font-family:monospace; background:#05050a; }
+        #app-layout { display:flex; width:100vw; height:100vh; position:relative; z-index:10; }
+        #sidebar { width:240px; background:rgba(10,10,20,0.85); border-right:1px solid #1a1a3a; padding:20px; backdrop-filter:blur(8px); color:#fff; }
+        .main-workspace { flex:1; display:flex; padding:20px; gap:20px; overflow-y:auto; }
+        .app-view { display:none; flex-direction:column; width:100%; height:100%; }
+        .terminal-box { flex:1; background:rgba(5,5,10,0.85); border:1px solid #1a1a3a; border-radius:6px; padding:15px; color:#00ff66; overflow-y:auto; font-family:monospace; }
+        /* Interactive Side Inspector Panel Overlay style layout */
+        #drilldown-pane {
+            width: 320px; background: rgba(10,10,25,0.92); border: 1px solid #1a1a5a; border-radius: 6px;
+            padding: 15px; color: #fff; display: none; backdrop-filter: blur(8px); box-shadow: 0 0 20px rgba(0,255,255,0.15);
+        }
+        #brain-container { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:1; }
+    </style>
+</head>
+<body>
+
+    <div id="brain-container"></div>
+
+    <div id="app-layout">
+        <nav id="sidebar">
+            <h2>SyMoNeuRaL</h2>
+            <p style="font-size:11px;color:#555;">Local Active Mode</p>
+            <ul style="list-style:none; padding:0;">
+                <li onclick="navigate('chatbot')" style="padding:10px; cursor:pointer; border:1px solid #1a1a3a; margin-bottom:5px;">Model Architect Studio</li>
+            </ul>
+        </nav>
+
+        <main class="main-workspace">
+            <div id="view-chatbot" class="app-view" style="display: flex;">
+                <h3>Sovereign Cognitive Customization Grid</h3>
+
+                <div style="background:rgba(10,10,20,0.9); border:1px solid #1a1a3a; padding:15px; border-radius:6px; margin-bottom:15px;">
+                    <div style="display:grid; grid-template-columns:1fr 2fr; gap:10px; margin-bottom:15px;">
+                        <label style="color:#ff3333;">🔴 Math Focus (Cerebellum):</label>
+                        <input type="range" id="slider-math" min="0" max="100" value="20" oninput="updateAllocation()">
+                        <label style="color:#33ff33;">🟢 Language Focus (Frontal Lobe):</label>
+                        <input type="range" id="slider-lang" min="0" max="100" value="30" oninput="updateAllocation()">
+                        <label style="color:#3333ff;">🔵 Coding Focus (Parietal Lobe):</label>
+                        <input type="range" id="slider-code" min="0" max="100" value="40" oninput="updateAllocation()">
+                        <label style="color:#ff33ff;">🟣 Custom Niche Specialty:</label>
+                        <input type="range" id="slider-spec" min="0" max="100" value="10" oninput="updateAllocation()">
+                        <label>↳ Niche Target Prompt:</label>
+                        <input type="text" id="special-text" value="Purple Oreos" style="background:#000; color:#fff; border:1px solid #1a1a3a; padding:3px;">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>Capacity Allocation: <span id="capacity-counter" style="color:#00ff66; font-weight:bold;">100% / 100%</span></div>
+                        <button id="compile-model-btn" onclick="compileSovereignBrain()" style="background:#00ffff; padding:6px 12px; font-weight:bold; border:none; cursor:pointer;">Slice & Fine-Tune GGUF</button>
+                    </div>
+                </div>
+
+                <div id="chat-output" class="terminal-box"></div>
+            </div>
+
+            <!-- Side Drill-Down Point Inspector Pane -->
+            <div id="drilldown-pane">
+                <h4 style="color:#00ffff; margin-top:0; border-bottom:1px solid #00ffff; padding-bottom:5px;">Neural Layer Inspector</h4>
+                <p><strong>Layer Global ID:</strong> blk.<span id="inspect-layer-id">-</span></p>
+                <p><strong>Target Tensor:</strong> <span id="inspect-tensor" style="color:#ff00ff;">-</span></p>
+                <p><strong>Cognitive Region:</strong> <span id="inspect-zone" style="text-decoration:underline;">-</span></p>
+                <p style="background:#000; padding:8px; border-radius:4px; font-size:12px; color:#ccc;" id="inspect-desc">-</p>
+                <button onclick="document.getElementById('drilldown-pane').style.display='none'" style="background:#333; color:#fff; border:none; padding:4px 8px; cursor:pointer; width:100%;">Close Matrix view</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cloudflare.com"></script>
+    <script src="./js/app.js"></script>
+</body>
+</html>

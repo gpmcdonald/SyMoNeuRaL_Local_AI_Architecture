@@ -7,3 +7,5 @@ chromadb
 requests
 jinja2
 python-dotenv
+-r ./llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+-r ./llama.cpp/requirements/requirements-convert_hf_to_gguf_update.txt

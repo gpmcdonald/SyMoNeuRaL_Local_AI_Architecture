@@ -21,3 +21,13 @@ local_memory_db/
 *.log
 tmp/
 models/
+llama.cpp/
+
+# Seal away your multi-gigabyte GGUF model binary weights
+Ollama/models/*.gguf
+models/image_generation/*.safetensors
+models/image_generation/*.pt
+
+# Prevent private database keys and server credentials from leaking
+.env
+local_memory_db/
