@@ -1,14 +1,3 @@
-I see exactly what happened. You have one set of instructions telling you to install Stable Diffusion directly (which crashed due to Python 3.13 on your Debian system), and a second set of instructions we made to fix that crash using `pyenv` for Python 3.10.6. On top of that, the file paths got tangled between `/var/www/` and your actual working directory `~/Projects/SyMoNeuRaL_Local_AI_Architecture`.
-
-This causes a massive headache because you are trying to stitch together two timelines.
-
-Let's wipe the slate clean. I have merged **everything**—the Python 3.10.6 fix, the correct local `~/Projects/` file paths, and the sanitized, un-escaped source code—into one single, definitive Master Blueprint.
-
-Copy the entire block below and use it as your **final `README.md**`. Throw the other conflicting documents away.
-
----
-
-```markdown
 # SyMoNeuRaL Local AI Architecture: Master Deployment Workflow
 
 This repository contains the end-to-end configuration, setup guide, and production source code for the SyMoNeuRaL Local AI Architecture. This framework coordinates local LLM execution, vector ingestion of embedded source code, serialized GPU tasks (Stable Diffusion), and a lightweight unified web application layer running on a single NVIDIA RTX 5070 Ti.
