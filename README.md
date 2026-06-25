@@ -10,6 +10,10 @@ SyMoNeuRaL is a full-stack, local-first AI deployment designed for end-to-end op
   - Ollama: `http://localhost:11434`
   - Stable Diffusion API: `http://localhost:7860`
 
+## Hardware Target
+
+- Primary optimization target: local NVIDIA RTX 5070 Ti hardware.
+
 ## Non-Negotiable Constraint
 
 - Do not use OpenAI, Anthropic, or any cloud-hosted LLM/image APIs.
